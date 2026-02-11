@@ -8,7 +8,6 @@ import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Section, Grid } from "@/components/ui/Section";
-import { useLanguage } from "@/providers/LanguageProvider";
 import {
   BookOpen,
   Headphones,
@@ -20,6 +19,9 @@ import {
   Download,
   ArrowRight,
 } from "lucide-react";
+
+// Remove unused useLanguage import
+// The homepage doesn't need translations since all text is static
 
 // Book Card Component
 function BookCard({ book }: { book: (typeof booksData)[0] }) {
@@ -34,7 +36,11 @@ function BookCard({ book }: { book: (typeof booksData)[0] }) {
             <Badge variant="primary" size="sm">
               {book.language_native || book.language}
             </Badge>
-            {book.featured && <Badge variant="success" size="sm">Featured</Badge>}
+            {book.featured && (
+              <Badge variant="success" size="sm">
+                Featured
+              </Badge>
+            )}
           </div>
           <h3 className="font-serif text-lg font-semibold text-text dark:text-text-dark mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {book.title}
@@ -65,7 +71,11 @@ function BookCard({ book }: { book: (typeof booksData)[0] }) {
 }
 
 // Audiobook Card Component
-function AudiobookCard({ audiobook }: { audiobook: (typeof audiobooksData)[0] }) {
+function AudiobookCard({
+  audiobook,
+}: {
+  audiobook: (typeof audiobooksData)[0];
+}) {
   return (
     <Link href={`/audiobooks/${audiobook.slug}`}>
       <Card className="overflow-hidden hover:shadow-xl transition-all duration-base h-full flex flex-col group cursor-pointer">
@@ -77,7 +87,11 @@ function AudiobookCard({ audiobook }: { audiobook: (typeof audiobooksData)[0] })
             <Badge variant="secondary" size="sm">
               {audiobook.language_native || audiobook.language}
             </Badge>
-            {audiobook.featured && <Badge variant="success" size="sm">Featured</Badge>}
+            {audiobook.featured && (
+              <Badge variant="success" size="sm">
+                Featured
+              </Badge>
+            )}
           </div>
           <h3 className="font-serif text-lg font-semibold text-text dark:text-text-dark mb-2 line-clamp-2 group-hover:text-primary transition-colors">
             {audiobook.title}
@@ -107,9 +121,12 @@ function AudiobookCard({ audiobook }: { audiobook: (typeof audiobooksData)[0] })
 
 export default function HomePage() {
   const featuredBooks = booksData.filter((b) => b.featured).slice(0, 4);
-  const seeratBooks = booksData.filter((b) => b.category === "Seerat").slice(0, 3);
-  const featureAudiobooks = audiobooksData.filter((a) => a.featured).slice(0, 4);
-  const { t } = useLanguage();
+  const seeratBooks = booksData
+    .filter((b) => b.category === "Seerat")
+    .slice(0, 3);
+  const featureAudiobooks = audiobooksData
+    .filter((a) => a.featured)
+    .slice(0, 4);
 
   return (
     <>
@@ -124,7 +141,8 @@ export default function HomePage() {
                   Open Islamic Library
                 </h1>
                 <p className="text-xl text-text-secondary dark:text-text-secondary-dark">
-                  Free access to Islamic knowledge, Seerat, Quran, Hadith, and scholarly works. Preserving Islamic heritage for everyone.
+                  Free access to Islamic knowledge, Seerat, Quran, Hadith, and
+                  scholarly works. Preserving Islamic heritage for everyone.
                 </p>
               </div>
 
@@ -165,7 +183,11 @@ export default function HomePage() {
                   </Button>
                 </Link>
                 <Link href="/contribute">
-                  <Button variant="secondary" size="lg" className="w-full sm:w-auto">
+                  <Button
+                    variant="secondary"
+                    size="lg"
+                    className="w-full sm:w-auto"
+                  >
                     <Heart className="w-5 h-5 mr-2" />
                     Contribute Books
                   </Button>
@@ -199,7 +221,8 @@ export default function HomePage() {
                   Featured Seerat (Prophet's Biography)
                 </h2>
                 <p className="text-lg text-text-secondary dark:text-text-secondary-dark max-w-2xl mx-auto">
-                  Explore comprehensive works on the life and teachings of Prophet Muhammad (PBUH)
+                  Explore comprehensive works on the life and teachings of
+                  Prophet Muhammad (PBUH)
                 </p>
               </div>
               <Grid columns={3}>
@@ -292,10 +315,10 @@ export default function HomePage() {
                         {category}
                       </p>
                       <p className="text-sm text-text-secondary dark:text-text-secondary-dark mt-2">
-                        {
-                          booksData.filter((b) => b.category === category).length +
-                          audiobooksData.filter((a) => a.category === category).length
-                        }{" "}
+                        {booksData.filter((b) => b.category === category)
+                          .length +
+                          audiobooksData.filter((a) => a.category === category)
+                            .length}{" "}
                         resources
                       </p>
                     </CardBody>
@@ -315,7 +338,9 @@ export default function HomePage() {
               Help Build This Library
             </h2>
             <p className="text-lg text-text-secondary dark:text-text-secondary-dark">
-              Do you have Islamic books, magazines, or educational materials? Contribute to our growing collection and help preserve Islamic knowledge for future generations.
+              Do you have Islamic books, magazines, or educational materials?
+              Contribute to our growing collection and help preserve Islamic
+              knowledge for future generations.
             </p>
             <Link href="/contribute">
               <Button size="lg">

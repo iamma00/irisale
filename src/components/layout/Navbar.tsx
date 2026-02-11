@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import {
   Menu,
@@ -22,7 +22,19 @@ import { useLanguage } from "@/providers/LanguageProvider";
 
 export default function Navbar() {
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
-  const { t } = useLanguage();
+  const [mounted, setMounted] = useState(false);
+
+  let t = (key: string) => key;
+  try {
+    const context = useLanguage();
+    t = context.t;
+  } catch (e) {
+    // Context not available during SSG
+  }
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   const navLinks = [
     { label: t("nav.home"), href: "/", icon: Home },

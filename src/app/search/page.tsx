@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { Suspense, useMemo, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 import { Container } from "@/components/ui/Container";
@@ -12,7 +12,7 @@ import { booksData, audiobooksData, categories, languages } from "@/mock-data";
 import { useLanguage } from "@/providers/LanguageProvider";
 import { Search, Filter, X, BookOpen, Headphones, Library } from "lucide-react";
 
-export default function SearchPage() {
+function SearchContent() {
   const searchParams = useSearchParams();
   const { t } = useLanguage();
   const initialQuery = searchParams.get("q") || "";
@@ -337,5 +337,22 @@ export default function SearchPage() {
         </Container>
       </Section>
     </>
+  );
+}
+
+export default function SearchPage() {
+  return (
+    <Suspense
+      fallback={
+        <Container className="py-20">
+          <div className="text-center">
+            <Library className="w-12 h-12 mx-auto mb-4 text-secondary" />
+            <p className="text-muted">Loading search...</p>
+          </div>
+        </Container>
+      }
+    >
+      <SearchContent />
+    </Suspense>
   );
 }

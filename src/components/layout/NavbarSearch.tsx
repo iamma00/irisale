@@ -2,24 +2,26 @@
 
 import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
-import { Search, BookOpen, Users, Tags } from "lucide-react";
-import { booksData, audiobooksData, languages } from "@/mock-data";
-import { useLanguage } from "@/providers/LanguageProvider";
+import { Search, BookOpen } from "lucide-react";
+import { booksData, audiobooksData } from "@/mock-data";
 
 interface SearchResult {
-  type: "book" | "audiobook" | "author" | "category";
+  type: "book" | "audiobook";
   title: string;
   subtitle?: string;
   href: string;
-  icon: React.ReactNode;
 }
 
 const NavbarSearch = () => {
+  const [mounted, setMounted] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<SearchResult[]>([]);
   const [isOpen, setIsOpen] = useState(false);
   const router = useRouter();
-  const { t } = useLanguage();
+
+  useEffect(() => {
+    setMounted(true);
+  }, []);
 
   useEffect(() => {
     if (query.length < 2) {
@@ -30,7 +32,6 @@ const NavbarSearch = () => {
     const q = query.toLowerCase();
     const searchResults: SearchResult[] = [];
 
-    // Search books
     booksData.slice(0, 3).forEach((book) => {
       if (
         book.title.toLowerCase().includes(q) ||
@@ -41,12 +42,10 @@ const NavbarSearch = () => {
           title: book.title,
           subtitle: book.author,
           href: `/books/${book.slug}`,
-          icon: <BookOpen className="w-4 h-4" />,
         });
       }
     });
 
-    // Search audiobooks
     audiobooksData.slice(0, 3).forEach((audio) => {
       if (
         audio.title.toLowerCase().includes(q) ||
@@ -57,7 +56,6 @@ const NavbarSearch = () => {
           title: audio.title,
           subtitle: audio.author,
           href: `/audiobooks/${audio.slug}`,
-          icon: <BookOpen className="w-4 h-4" />,
         });
       }
     });
@@ -74,6 +72,10 @@ const NavbarSearch = () => {
     }
   };
 
+  if (!mounted) {
+    return null;
+  }
+
   return (
     <div className="relative flex-1 max-w-md lg:flex hidden">
       <form onSubmit={handleSearch} className="w-full">
@@ -83,7 +85,7 @@ const NavbarSearch = () => {
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             onFocus={() => setIsOpen(true)}
-            placeholder={t("search.placeholder")}
+            placeholder="Search books, authors..."
             className="w-full px-4 py-2 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-lg text-sm focus:outline-none focus:ring-2 focus:ring-primary/50"
           />
           <button
@@ -93,7 +95,6 @@ const NavbarSearch = () => {
             <Search className="w-4 h-4" />
           </button>
 
-          {/* Search Suggestions */}
           {isOpen && results.length > 0 && (
             <div className="absolute top-full left-0 right-0 mt-2 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-lg shadow-lg z-50">
               {results.map((result, idx) => (
@@ -107,7 +108,7 @@ const NavbarSearch = () => {
                   }}
                   className="w-full px-4 py-2 text-left hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors border-b border-border dark:border-border-dark last:border-0 flex items-center gap-3"
                 >
-                  <div className="text-primary">{result.icon}</div>
+                  <BookOpen className="w-4 h-4 text-primary" />
                   <div className="flex-1 min-w-0">
                     <p className="text-sm font-medium truncate">
                       {result.title}
@@ -120,18 +121,11 @@ const NavbarSearch = () => {
                   </div>
                 </button>
               ))}
-              <button
-                type="submit"
-                className="w-full px-4 py-2 text-left hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors text-sm font-medium text-primary border-t border-border dark:border-border-dark"
-              >
-                {t("search.advanced")}
-              </button>
             </div>
           )}
         </div>
       </form>
 
-      {/* Close on blur */}
       {isOpen && (
         <div className="fixed inset-0 z-40" onClick={() => setIsOpen(false)} />
       )}

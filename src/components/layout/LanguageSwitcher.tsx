@@ -7,18 +7,6 @@ import { Languages } from "lucide-react";
 const LanguageSwitcher = () => {
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
-  let language = "en";
-  let setLanguage = () => {};
-  let t = (key: string) => key;
-
-  try {
-    const context = useLanguage();
-    language = context.language;
-    setLanguage = context.setLanguage;
-    t = context.t;
-  } catch (e) {
-    // Context not available during SSG, will use defaults
-  }
 
   useEffect(() => {
     setMounted(true);
@@ -27,6 +15,23 @@ const LanguageSwitcher = () => {
   if (!mounted) {
     return null;
   }
+
+  // Use context directly without try-catch to avoid type issues
+  try {
+    return <LanguageSwitcherContent isOpen={isOpen} setIsOpen={setIsOpen} />;
+  } catch {
+    return null;
+  }
+};
+
+function LanguageSwitcherContent({
+  isOpen,
+  setIsOpen,
+}: {
+  isOpen: boolean;
+  setIsOpen: (v: boolean) => void;
+}) {
+  const { language, setLanguage } = useLanguage();
 
   const languages = [
     { code: "en" as const, label: "English" },
@@ -39,7 +44,6 @@ const LanguageSwitcher = () => {
       <button
         onClick={() => setIsOpen(!isOpen)}
         className="h-10 px-3 rounded-lg flex items-center gap-2 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors"
-        title={t("nav.search")}
       >
         <Languages className="w-5 h-5" />
         <span className="text-sm font-medium uppercase">{language}</span>
@@ -67,6 +71,6 @@ const LanguageSwitcher = () => {
       )}
     </div>
   );
-};
+}
 
 export default LanguageSwitcher;

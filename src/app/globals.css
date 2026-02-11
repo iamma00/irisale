@@ -1,0 +1,205 @@
+@import "tailwindcss";
+
+/* =========================
+   DESIGN TOKENS - LIGHT MODE
+========================= */
+
+:root {
+  /* Colors - Light Mode (Dark Gemstone Tones) */
+  --color-background: #fafaf9;
+  --color-text: #0f0f0f;
+  --color-text-secondary: #3f3f46;
+  --color-surface: #ffffff;
+  --color-border: #e4e4e7;
+  
+  /* Primary Gemstone - Emerald */
+  --color-primary: #06684a;
+  --color-primary-light: #0d9b6f;
+  --color-primary-dark: #031d14;
+  
+  /* Secondary Gemstone - Sapphire */
+  --color-secondary: #0c3d77;
+  --color-secondary-light: #1e5ba8;
+  
+  /* Accent Gemstones */
+  --color-amethyst: #5b2b5f;
+  --color-ruby: #8b1538;
+  --color-topaz: #7a4f1f;
+  --color-jade: #1a5a52;
+  --color-opal: #4a5757;
+  
+  --color-muted: #71717a;
+  --color-muted-light: #d4d4d8;
+  --color-success: #15803d;
+  --color-warning: #b45309;
+  --color-error: #dc2626;
+  --color-info: #0369a1;
+
+  /* Spacing */
+  --spacing-xs: 0.25rem;
+  --spacing-sm: 0.5rem;
+  --spacing-md: 1rem;
+  --spacing-lg: 1.5rem;
+  --spacing-xl: 2rem;
+  --spacing-2xl: 3rem;
+  --spacing-3xl: 4rem;
+
+  /* Typography */
+  --font-serif: "Georgia", "Times New Roman", serif;
+  --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto",
+    "Oxygen", "Ubuntu", "Cantarell", sans-serif;
+  --font-mono: "Fira Code", "Courier New", monospace;
+
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.125rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  --line-height-tight: 1.2;
+  --line-height-normal: 1.6;
+  --line-height-relaxed: 1.8;
+
+  /* Shadows */
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+
+  /* Radius */
+  --radius-sm: 0.25rem;
+  --radius-md: 0.5rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+
+  /* Transitions */
+  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
+  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* =========================
+   DESIGN TOKENS - DARK MODE
+========================= */
+
+.dark {
+  --color-background: #09090b;
+  --color-text: #fafafa;
+  --color-text-secondary: #d4d4d8;
+  --color-surface: #18181b;
+  --color-border: #27272a;
+  
+  /* Primary Gemstone - Emerald (Light Tone) */
+  --color-primary: #52d8a5;
+  --color-primary-light: #7ee8b8;
+  --color-primary-dark: #2ab87e;
+  
+  /* Secondary Gemstone - Sapphire (Light Tone) */
+  --color-secondary: #5ba3f5;
+  --color-secondary-light: #8bb9f7;
+  
+  /* Accent Gemstones (Light Tones) */
+  --color-amethyst: #d8a5ff;
+  --color-ruby: #ff6b8a;
+  --color-topaz: #ffd966;
+  --color-jade: #4ee3c8;
+  --color-opal: #b4d4d8;
+
+  --color-muted: #a1a1aa;
+  --color-muted-light: #3f3f46;
+  --color-success: #4ade80;
+  --color-warning: #facc15;
+  --color-error: #f87171;
+  --color-info: #38bdf8;
+
+  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
+  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
+  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+}
+
+/* =========================
+   BASE STYLES
+========================= */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+  font-family: var(--font-sans);
+  line-height: var(--line-height-normal);
+  transition: background-color var(--transition-base),
+    color var(--transition-base);
+}
+
+/* =========================
+   TYPOGRAPHY
+========================= */
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  line-height: var(--line-height-tight);
+  margin-bottom: var(--spacing-md);
+}
+
+h1 {
+  font-size: var(--text-4xl);
+}
+
+h2 {
+  font-size: var(--text-3xl);
+}
+
+h3 {
+  font-size: var(--text-2xl);
+}
+
+h4 {
+  font-size: var(--text-xl);
+}
+
+h5 {
+  font-size: var(--text-lg);
+}
+
+h6 {
+  font-size: var(--text-base);
+}
+
+p {
+  margin-bottom: var(--spacing-md);
+}
+
+/* =========================
+   FOCUS & ACCESSIBILITY
+========================= */
+
+:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Smooth transitions */
+body {
+  @apply transition-colors duration-300;
+}

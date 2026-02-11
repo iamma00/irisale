@@ -24,6 +24,15 @@ export const LanguageProvider = ({
     setMounted(true);
   }, []);
 
+  // Update HTML dir attribute when language changes
+  useEffect(() => {
+    if (typeof document !== "undefined") {
+      const dir = language === "ar" || language === "ur" ? "rtl" : "ltr";
+      document.documentElement.dir = dir;
+      document.documentElement.lang = language;
+    }
+  }, [language]);
+
   const setLanguage = (lang: Language) => {
     setLanguageState(lang);
     localStorage.setItem("language", lang);

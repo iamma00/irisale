@@ -3,7 +3,6 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { ThemeProvider } from "@/providers/ThemeProvider";
 import { LanguageProvider } from "@/providers/LanguageProvider";
-import { RTLWrapper } from "@/components/shared/RTLWrapper";
 import Navbar from "@/components/layout/Navbar";
 import Footer from "@/components/layout/Footer";
 import PageTransitionWrapper from "@/components/shared/PageTransitionWrapper";
@@ -43,13 +42,11 @@ export default function RootLayout({
       >
         <LanguageProvider>
           <ThemeProvider>
-            <RTLWrapper>
-              <Navbar />
-              <PageTransitionWrapper>{children}</PageTransitionWrapper>
-              <Footer />
-              {/* Reserved space for sticky audio player */}
-              <div id="audio-player-root" className="sticky bottom-0 z-50" />
-            </RTLWrapper>
+            <Navbar />
+            <PageTransitionWrapper>{children}</PageTransitionWrapper>
+            <Footer />
+            {/* Reserved space for sticky audio player */}
+            <div id="audio-player-root" className="sticky bottom-0 z-50" />
           </ThemeProvider>
         </LanguageProvider>
       </body>

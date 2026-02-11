@@ -203,3 +203,30 @@ p {
 body {
   @apply transition-colors duration-300;
 }
+/* =========================
+   RTL SUPPORT
+========================= */
+
+[dir="rtl"] {
+  direction: rtl;
+  text-align: right;
+}
+
+[dir="rtl"] .flex {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .mr-2 {
+  margin-right: auto;
+  margin-left: 0.5rem;
+}
+
+[dir="rtl"] .ml-2 {
+  margin-left: auto;
+  margin-right: 0.5rem;
+}
+
+[dir="rtl"] .ml-1 {
+  margin-left: auto;
+  margin-right: 0.25rem;
+}

@@ -39,3 +39,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+ENHANCEMENT_SUMMARY.md
+GEMSTONE_COLOR_GUIDE.md
+

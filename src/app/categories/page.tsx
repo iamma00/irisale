@@ -7,8 +7,12 @@ import { Container } from "@/components/ui/Container";
 import { Section } from "@/components/ui/Section";
 import { Card, CardBody } from "@/components/ui/Card";
 import { Button } from "@/components/ui/Button";
-import { Grid } from "@/components/ui/Grid";
-import { BookOpen } from "lucide-react";
+import { Badge } from "@/components/ui/Badge";
+import { Grid } from "@/components/ui/Section";
+import { getCategoryColor } from "@/lib/categoryColors";
+import { BookOpen, Sparkles } from "lucide-react";
+
+type GemstoneVariant = "emerald" | "sapphire" | "amethyst" | "ruby" | "topaz" | "jade" | "opal";
 
 const categories = getCategories();
 
@@ -31,7 +35,6 @@ function getCategories() {
     Philosophy: "Islamic philosophy and wisdom",
   };
 
-  // Count books per category and collect unique categories
   const uniqueCategories = new Set(booksData.map((book) => book.category));
 
   uniqueCategories.forEach((category) => {
@@ -45,59 +48,88 @@ function getCategories() {
   return Array.from(categoryMap.values()).sort((a, b) => b.count - a.count);
 }
 
+// Map gemstones to badge variants
+const gemstoneBadgeMap: Record<string, "primary" | "secondary" | "amethyst" | "ruby" | "topaz" | "jade" | "opal"> = {
+  emerald: "primary",
+  sapphire: "secondary",
+  amethyst: "amethyst",
+  ruby: "ruby",
+  topaz: "topaz",
+  jade: "jade",
+  opal: "opal",
+};
+
 export default function CategoriesPage() {
   return (
     <>
-      {/* Header */}
-      <Section className="border-b border-border bg-gradient-to-b from-primary/5 to-transparent">
+      {/* Header — Gradient hero */}
+      <section className="relative overflow-hidden py-16 hero-gradient-multi text-white">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-8 left-[15%] w-2 h-2 bg-white/20 rounded-full animate-float" style={{ animationDelay: "0s" }} />
+          <div className="absolute top-16 right-[25%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float" style={{ animationDelay: "1s" }} />
+        </div>
         <Container>
-          <h1 className="font-serif text-4xl font-bold text-text mb-4">
-            Categories
-          </h1>
-          <p className="text-text-secondary max-w-2xl">
-            Browse our comprehensive collection of Islamic books and resources
-            organized by topic.
-          </p>
+          <div className="relative z-10 space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-sm font-medium">
+              <Sparkles className="size-4" />
+              Collection
+            </div>
+            <h1 className="font-serif text-4xl font-bold drop-shadow-lg">
+              Categories
+            </h1>
+            <p className="text-white/80 max-w-2xl">
+              Browse our comprehensive collection of Islamic books and resources
+              organized by topic.
+            </p>
+          </div>
         </Container>
-      </Section>
+      </section>
 
-      {/* Categories Grid */}
+      {/* Categories Grid - Each card with its gemstone color */}
       <Section>
         <Container>
-          <Grid cols={2}>
-            {categories.map((category) => (
-              <Link
-                key={category.name}
-                href={`/categories/${encodeURIComponent(category.name)}`}
-              >
-                <Card className="h-full cursor-pointer group overflow-hidden hover:shadow-lg transition-all duration-base">
-                  <CardBody className="flex flex-col h-full justify-between">
-                    <div>
-                      <div className="flex items-center gap-3 mb-3">
-                        <div className="p-2 rounded-lg bg-primary/10 group-hover:bg-primary/20 transition-colors">
-                          <BookOpen className="text-primary size-6" />
+          <Grid columns={2}>
+            {categories.map((category) => {
+              const gemstone = getCategoryColor(category.name) as GemstoneVariant;
+              const badgeVariant = gemstoneBadgeMap[gemstone] || "primary";
+
+              return (
+                <Link
+                  key={category.name}
+                  href={`/categories/${encodeURIComponent(category.name)}`}
+                >
+                  <Card gemstone={gemstone} className="h-full cursor-pointer group overflow-hidden">
+                    <CardBody className="flex flex-col h-full justify-between">
+                      <div>
+                        <div className="flex items-center gap-3 mb-3">
+                          <div className="p-2.5 rounded-xl bg-black/10 dark:bg-white/10 group-hover:scale-110 transition-transform duration-300">
+                            <BookOpen className="size-6" />
+                          </div>
+                          <Badge variant={badgeVariant} size="sm">
+                            {gemstone.charAt(0).toUpperCase() + gemstone.slice(1)}
+                          </Badge>
                         </div>
+                        <h3 className="font-serif text-xl font-bold mb-2 group-hover:opacity-80 transition-opacity">
+                          {category.name}
+                        </h3>
+                        <p className="text-sm opacity-75 line-clamp-2 mb-4">
+                          {category.description}
+                        </p>
                       </div>
-                      <h3 className="font-serif text-xl font-bold text-text mb-2 group-hover:text-primary transition-colors">
-                        {category.name}
-                      </h3>
-                      <p className="text-sm text-text-secondary line-clamp-2 mb-4">
-                        {category.description}
-                      </p>
-                    </div>
-                    <div className="flex items-center justify-between">
-                      <span className="text-sm font-medium text-muted">
-                        {category.count}{" "}
-                        {category.count === 1 ? "Book" : "Books"}
-                      </span>
-                      <Button variant="ghost" size="sm">
-                        Browse →
-                      </Button>
-                    </div>
-                  </CardBody>
-                </Card>
-              </Link>
-            ))}
+                      <div className="flex items-center justify-between">
+                        <span className="text-sm font-semibold opacity-70">
+                          {category.count}{" "}
+                          {category.count === 1 ? "Book" : "Books"}
+                        </span>
+                        <Button variant="ghost" size="sm" className="opacity-80 hover:opacity-100">
+                          Browse →
+                        </Button>
+                      </div>
+                    </CardBody>
+                  </Card>
+                </Link>
+              );
+            })}
           </Grid>
         </Container>
       </Section>

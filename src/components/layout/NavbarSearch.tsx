@@ -77,7 +77,7 @@ const NavbarSearch = () => {
   }
 
   return (
-    <div className="relative flex-1 max-w-md lg:flex hidden">
+    <div className="relative hidden md:flex flex-1 max-w-sm lg:max-w-md">
       <form onSubmit={handleSearch} className="w-full">
         <div className="relative">
           <input

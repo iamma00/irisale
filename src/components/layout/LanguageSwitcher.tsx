@@ -7,6 +7,7 @@ import { Languages } from "lucide-react";
 const LanguageSwitcher = () => {
   const [mounted, setMounted] = useState(false);
   const [isOpen, setIsOpen] = useState(false);
+  const [isRTL, setIsRTL] = useState(false);
 
   useEffect(() => {
     setMounted(true);
@@ -32,6 +33,11 @@ function LanguageSwitcherContent({
   setIsOpen: (v: boolean) => void;
 }) {
   const { language, setLanguage } = useLanguage();
+  const [isRTL, setIsRTL] = useState(false);
+
+  useEffect(() => {
+    setIsRTL(document.documentElement.dir === "rtl");
+  }, [language]);
 
   const languages = [
     { code: "en" as const, label: "English" },
@@ -46,11 +52,17 @@ function LanguageSwitcherContent({
         className="h-10 px-3 rounded-lg flex items-center gap-2 hover:bg-primary/10 dark:hover:bg-primary/20 transition-colors"
       >
         <Languages className="w-5 h-5" />
-        <span className="text-sm font-medium uppercase">{language}</span>
+        <span className="text-sm font-medium uppercase hidden sm:inline">
+          {language}
+        </span>
       </button>
 
       {isOpen && (
-        <div className="absolute top-full right-0 mt-2 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-lg shadow-lg z-50 min-w-max overflow-hidden">
+        <div
+          className={`absolute top-full mt-2 bg-surface dark:bg-surface-dark border border-border dark:border-border-dark rounded-lg shadow-lg z-50 min-w-max overflow-hidden max-w-xs ${
+            isRTL ? "left-0" : "right-0"
+          }`}
+        >
           {languages.map((lang) => (
             <button
               key={lang.code}

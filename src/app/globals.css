@@ -2,32 +2,65 @@
 
 /* =========================
    DESIGN TOKENS - LIGHT MODE
+   M3 Material Design Inspired
 ========================= */
 
 :root {
-  /* Colors - Light Mode (Dark Gemstone Tones) */
-  --color-background: #fafaf9;
-  --color-text: #0f0f0f;
-  --color-text-secondary: #3f3f46;
+  /* Root background: Pure white as user requested */
+  --color-background: #ffffff;
+  --color-text: #000000;
+  --color-text-secondary: #1a1a1a;
   --color-surface: #ffffff;
-  --color-border: #e4e4e7;
-  
+  --color-surface-dim: #f5f5f5;
+  --color-surface-container: #f0f0f0;
+  --color-surface-container-high: #eaeaea;
+  --color-surface-container-highest: #e0e0e0;
+  --color-border: #e0e0e0;
+  --color-outline: #c0c0c0;
+
   /* Primary Gemstone - Emerald */
   --color-primary: #06684a;
   --color-primary-light: #0d9b6f;
   --color-primary-dark: #031d14;
-  
+  --color-primary-container: #b8f5d8;
+  --color-on-primary-container: #002114;
+
   /* Secondary Gemstone - Sapphire */
   --color-secondary: #0c3d77;
   --color-secondary-light: #1e5ba8;
-  
+  --color-secondary-container: #d4e3ff;
+  --color-on-secondary-container: #001c3a;
+
   /* Accent Gemstones */
   --color-amethyst: #5b2b5f;
+  --color-amethyst-container: #f5d8ff;
+  --color-on-amethyst-container: #2a0030;
+
   --color-ruby: #8b1538;
+  --color-ruby-container: #ffd9de;
+  --color-on-ruby-container: #3b0010;
+
   --color-topaz: #7a4f1f;
+  --color-topaz-container: #ffddb3;
+  --color-on-topaz-container: #2a1700;
+
   --color-jade: #1a5a52;
+  --color-jade-container: #b5f1e6;
+  --color-on-jade-container: #002019;
+
   --color-opal: #4a5757;
-  
+  --color-opal-container: #cce8e8;
+  --color-on-opal-container: #051f1f;
+
+  /* Gemstone Background Tints - Light theme (vibrant) */
+  --color-emerald-tint: #e8faf0;
+  --color-sapphire-tint: #e8f0fd;
+  --color-amethyst-tint: #f5e8fb;
+  --color-ruby-tint: #fde8ec;
+  --color-topaz-tint: #fdf3e8;
+  --color-jade-tint: #e8faf8;
+  --color-opal-tint: #edf2f2;
+
   --color-muted: #71717a;
   --color-muted-light: #d4d4d8;
   --color-success: #15803d;
@@ -63,22 +96,27 @@
   --line-height-normal: 1.6;
   --line-height-relaxed: 1.8;
 
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.12);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.15);
+  /* M3-Inspired Shadows with color tinting */
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.08), 0 1px 2px -1px rgba(0, 0, 0, 0.04);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.1), 0 2px 4px -2px rgba(0, 0, 0, 0.06);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.12), 0 4px 8px -4px rgba(0, 0, 0, 0.06);
+  --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.15), 0 8px 16px -8px rgba(0, 0, 0, 0.08);
 
-  /* Radius */
-  --radius-sm: 0.25rem;
-  --radius-md: 0.5rem;
+  /* Radius - M3 rounder */
+  --radius-sm: 0.375rem;
+  --radius-md: 0.75rem;
   --radius-lg: 1rem;
   --radius-xl: 1.5rem;
+  --radius-full: 9999px;
 
-  /* Transitions */
-  --transition-fast: 150ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-base: 250ms cubic-bezier(0.4, 0, 0.2, 1);
-  --transition-slow: 350ms cubic-bezier(0.4, 0, 0.2, 1);
+  /* M3 Spring-like Transitions */
+  --transition-fast: 150ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-base: 300ms cubic-bezier(0.2, 0, 0, 1);
+  --transition-slow: 500ms cubic-bezier(0.2, 0, 0, 1);
+  --spring-bounce: 500ms cubic-bezier(0.34, 1.56, 0.64, 1);
+  --spring-smooth: 400ms cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  --spring-enter: 350ms cubic-bezier(0, 0, 0, 1);
+  --spring-exit: 200ms cubic-bezier(0.4, 0, 1, 1);
 }
 
 /* =========================
@@ -86,27 +124,60 @@
 ========================= */
 
 .dark {
-  --color-background: #09090b;
-  --color-text: #fafafa;
-  --color-text-secondary: #d4d4d8;
-  --color-surface: #18181b;
-  --color-border: #27272a;
-  
-  /* Primary Gemstone - Emerald (Light Tone) */
+  /* Root background: Pure black as user requested */
+  --color-background: #0a0a0a;
+  --color-text: #ffffff;
+  --color-text-secondary: #e5e5e5;
+  --color-surface: #141414;
+  --color-surface-dim: #111111;
+  --color-surface-container: #1e1e1e;
+  --color-surface-container-high: #282828;
+  --color-surface-container-highest: #333333;
+  --color-border: #2a2a2a;
+  --color-outline: #444444;
+
+  /* Primary Gemstone - Emerald */
   --color-primary: #52d8a5;
   --color-primary-light: #7ee8b8;
   --color-primary-dark: #2ab87e;
-  
-  /* Secondary Gemstone - Sapphire (Light Tone) */
+  --color-primary-container: #004d36;
+  --color-on-primary-container: #b8f5d8;
+
+  /* Secondary Gemstone - Sapphire */
   --color-secondary: #5ba3f5;
   --color-secondary-light: #8bb9f7;
-  
-  /* Accent Gemstones (Light Tones) */
+  --color-secondary-container: #00315e;
+  --color-on-secondary-container: #d4e3ff;
+
+  /* Accent Gemstones */
   --color-amethyst: #d8a5ff;
+  --color-amethyst-container: #42164a;
+  --color-on-amethyst-container: #f5d8ff;
+
   --color-ruby: #ff6b8a;
+  --color-ruby-container: #5c0020;
+  --color-on-ruby-container: #ffd9de;
+
   --color-topaz: #ffd966;
+  --color-topaz-container: #5a3800;
+  --color-on-topaz-container: #ffddb3;
+
   --color-jade: #4ee3c8;
+  --color-jade-container: #004439;
+  --color-on-jade-container: #b5f1e6;
+
   --color-opal: #b4d4d8;
+  --color-opal-container: #304040;
+  --color-on-opal-container: #cce8e8;
+
+  /* Gemstone Background Tints - Dark theme */
+  --color-emerald-tint: #0d2a1f;
+  --color-sapphire-tint: #0d1a30;
+  --color-amethyst-tint: #251530;
+  --color-ruby-tint: #300d18;
+  --color-topaz-tint: #2a1f08;
+  --color-jade-tint: #0d2522;
+  --color-opal-tint: #181f22;
 
   --color-muted: #a1a1aa;
   --color-muted-light: #3f3f46;
@@ -115,10 +186,10 @@
   --color-error: #f87171;
   --color-info: #38bdf8;
 
-  --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.4);
-  --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.4);
-  --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.4);
-  --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.5);
+  --shadow-sm: 0 1px 3px 0 rgba(0, 0, 0, 0.5);
+  --shadow-md: 0 4px 8px -2px rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 12px 24px -4px rgba(0, 0, 0, 0.5);
+  --shadow-xl: 0 24px 48px -8px rgba(0, 0, 0, 0.6);
 }
 
 /* =========================
@@ -139,48 +210,350 @@ body {
 }
 
 /* =========================
+   M3 KEYFRAME ANIMATIONS
+========================= */
+
+@keyframes shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+@keyframes sparkle {
+  0%, 100% { opacity: 0; transform: scale(0) rotate(0deg); }
+  50% { opacity: 1; transform: scale(1) rotate(180deg); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(6, 104, 74, 0.4); }
+  50% { box-shadow: 0 0 20px 4px rgba(6, 104, 74, 0.15); }
+}
+
+@keyframes gradient-shift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes scale-in {
+  from { opacity: 0; transform: scale(0.95); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes border-glow {
+  0%, 100% { border-color: var(--color-primary); }
+  33% { border-color: var(--color-secondary); }
+  66% { border-color: var(--color-amethyst); }
+}
+
+@keyframes rainbow-underline {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+/* =========================
+   M3 ANIMATION UTILITY CLASSES
+========================= */
+
+.animate-shimmer {
+  background: linear-gradient(90deg, transparent 0%, rgba(255,255,255,0.4) 50%, transparent 100%);
+  background-size: 200% 100%;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+.animate-float {
+  animation: float 3s ease-in-out infinite;
+}
+
+.animate-pulse-glow {
+  animation: pulse-glow 2s ease-in-out infinite;
+}
+
+.animate-gradient {
+  background-size: 200% 200%;
+  animation: gradient-shift 4s ease infinite;
+}
+
+.animate-slide-up {
+  animation: slide-up 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-scale-in {
+  animation: scale-in 0.3s cubic-bezier(0.2, 0, 0, 1) both;
+}
+
+.animate-fade-in {
+  animation: fade-in 0.4s ease both;
+}
+
+/* Staggered children animation */
+.stagger-children > * {
+  opacity: 0;
+  animation: slide-up 0.5s cubic-bezier(0.2, 0, 0, 1) both;
+}
+.stagger-children > *:nth-child(1) { animation-delay: 0ms; }
+.stagger-children > *:nth-child(2) { animation-delay: 60ms; }
+.stagger-children > *:nth-child(3) { animation-delay: 120ms; }
+.stagger-children > *:nth-child(4) { animation-delay: 180ms; }
+.stagger-children > *:nth-child(5) { animation-delay: 240ms; }
+.stagger-children > *:nth-child(6) { animation-delay: 300ms; }
+.stagger-children > *:nth-child(7) { animation-delay: 360ms; }
+.stagger-children > *:nth-child(8) { animation-delay: 420ms; }
+.stagger-children > *:nth-child(9) { animation-delay: 480ms; }
+.stagger-children > *:nth-child(10) { animation-delay: 540ms; }
+.stagger-children > *:nth-child(11) { animation-delay: 600ms; }
+.stagger-children > *:nth-child(12) { animation-delay: 660ms; }
+
+/* =========================
+   GEMSTONE THEMED SECTIONS
+========================= */
+
+/* Hero Section with animated gradient */
+.hero-section {
+  background: linear-gradient(135deg, var(--color-primary) 0%, var(--color-secondary) 50%, var(--color-amethyst) 100%);
+  background-size: 200% 200%;
+  animation: gradient-shift 6s ease infinite;
+  color: white;
+}
+
+/* Gemstone Section Backgrounds (M3 surface containers) */
+.section-emerald {
+  background: linear-gradient(135deg, var(--color-emerald-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-primary);
+}
+.section-sapphire {
+  background: linear-gradient(135deg, var(--color-sapphire-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-secondary);
+}
+.section-amethyst {
+  background: linear-gradient(135deg, var(--color-amethyst-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-amethyst);
+}
+.section-ruby {
+  background: linear-gradient(135deg, var(--color-ruby-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-ruby);
+}
+.section-topaz {
+  background: linear-gradient(135deg, var(--color-topaz-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-topaz);
+}
+.section-jade {
+  background: linear-gradient(135deg, var(--color-jade-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-jade);
+}
+.section-opal {
+  background: linear-gradient(135deg, var(--color-opal-tint) 0%, var(--color-surface) 100%);
+  border-left: 4px solid var(--color-opal);
+}
+
+/* =========================
+   M3 GEMSTONE CARD STYLES
+   Full colored backgrounds with
+   appropriate text contrast
+========================= */
+
+/* Gemstone Card Base - Full colored bg with M3 container colors */
+.gem-card-emerald {
+  background-color: var(--color-primary-container);
+  color: var(--color-on-primary-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-emerald:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(6, 104, 74, 0.25);
+}
+
+.gem-card-sapphire {
+  background-color: var(--color-secondary-container);
+  color: var(--color-on-secondary-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-sapphire:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(12, 61, 119, 0.25);
+}
+
+.gem-card-amethyst {
+  background-color: var(--color-amethyst-container);
+  color: var(--color-on-amethyst-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-amethyst:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(91, 43, 95, 0.25);
+}
+
+.gem-card-ruby {
+  background-color: var(--color-ruby-container);
+  color: var(--color-on-ruby-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-ruby:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(139, 21, 56, 0.25);
+}
+
+.gem-card-topaz {
+  background-color: var(--color-topaz-container);
+  color: var(--color-on-topaz-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-topaz:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(122, 79, 31, 0.25);
+}
+
+.gem-card-jade {
+  background-color: var(--color-jade-container);
+  color: var(--color-on-jade-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-jade:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(26, 90, 82, 0.25);
+}
+
+.gem-card-opal {
+  background-color: var(--color-opal-container);
+  color: var(--color-on-opal-container);
+  border: 1px solid transparent;
+  transition: all var(--spring-smooth);
+}
+.gem-card-opal:hover {
+  transform: translateY(-4px) scale(1.01);
+  box-shadow: 0 8px 30px rgba(74, 87, 87, 0.25);
+}
+
+/* Gemstone card hover ring glow effects */
+.card-emerald:hover {
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 2px var(--color-primary-container), 0 8px 24px rgba(82, 216, 165, 0.2);
+}
+.card-sapphire:hover {
+  border-color: var(--color-secondary);
+  box-shadow: 0 0 0 2px var(--color-secondary-container), 0 8px 24px rgba(91, 163, 245, 0.2);
+}
+.card-amethyst:hover {
+  border-color: var(--color-amethyst);
+  box-shadow: 0 0 0 2px var(--color-amethyst-container), 0 8px 24px rgba(216, 165, 255, 0.2);
+}
+.card-ruby:hover {
+  border-color: var(--color-ruby);
+  box-shadow: 0 0 0 2px var(--color-ruby-container), 0 8px 24px rgba(255, 107, 138, 0.2);
+}
+.card-topaz:hover {
+  border-color: var(--color-topaz);
+  box-shadow: 0 0 0 2px var(--color-topaz-container), 0 8px 24px rgba(255, 217, 102, 0.2);
+}
+.card-jade:hover {
+  border-color: var(--color-jade);
+  box-shadow: 0 0 0 2px var(--color-jade-container), 0 8px 24px rgba(78, 227, 200, 0.2);
+}
+.card-opal:hover {
+  border-color: var(--color-opal);
+  box-shadow: 0 0 0 2px var(--color-opal-container), 0 8px 24px rgba(180, 212, 216, 0.2);
+}
+
+/* =========================
+   M3 NAVBAR ACCENT LINE
+========================= */
+
+.navbar-accent {
+  height: 3px;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-secondary), var(--color-amethyst), var(--color-ruby), var(--color-topaz), var(--color-jade), var(--color-primary));
+  background-size: 200% 100%;
+  animation: rainbow-underline 4s linear infinite;
+}
+
+/* =========================
+   M3 INTERACTIVE STATES
+========================= */
+
+/* Spring hover effect */
+.hover-spring {
+  transition: transform var(--spring-bounce), box-shadow var(--spring-smooth);
+}
+.hover-spring:hover {
+  transform: translateY(-2px);
+}
+.hover-spring:active {
+  transform: translateY(0) scale(0.98);
+  transition: transform 100ms ease;
+}
+
+/* M3 Ripple effect base */
+.ripple-effect {
+  position: relative;
+  overflow: hidden;
+}
+.ripple-effect::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at var(--ripple-x, 50%) var(--ripple-y, 50%), currentColor 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 300ms ease;
+  pointer-events: none;
+}
+.ripple-effect:hover::after {
+  opacity: 0.06;
+}
+.ripple-effect:active::after {
+  opacity: 0.12;
+}
+
+/* Sparkle dot decoration */
+.sparkle-dot {
+  position: relative;
+}
+.sparkle-dot::before {
+  content: '✦';
+  position: absolute;
+  top: -4px;
+  right: -4px;
+  font-size: 10px;
+  color: var(--color-primary);
+  animation: sparkle 2s ease-in-out infinite;
+}
+
+/* =========================
    TYPOGRAPHY
 ========================= */
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+h1, h2, h3, h4, h5, h6 {
   font-family: var(--font-serif);
   font-weight: 700;
   line-height: var(--line-height-tight);
   margin-bottom: var(--spacing-md);
 }
 
-h1 {
-  font-size: var(--text-4xl);
-}
-
-h2 {
-  font-size: var(--text-3xl);
-}
-
-h3 {
-  font-size: var(--text-2xl);
-}
-
-h4 {
-  font-size: var(--text-xl);
-}
-
-h5 {
-  font-size: var(--text-lg);
-}
-
-h6 {
-  font-size: var(--text-base);
-}
-
-p {
-  margin-bottom: var(--spacing-md);
-}
+h1 { font-size: var(--text-4xl); }
+h2 { font-size: var(--text-3xl); }
+h3 { font-size: var(--text-2xl); }
+h4 { font-size: var(--text-xl); }
+h5 { font-size: var(--text-lg); }
+h6 { font-size: var(--text-base); }
+p { margin-bottom: var(--spacing-md); }
 
 /* =========================
    FOCUS & ACCESSIBILITY
@@ -199,10 +572,47 @@ p {
   }
 }
 
-/* Smooth transitions */
 body {
   @apply transition-colors duration-300;
 }
+
+/* =========================
+   M3 GRADIENT HERO VARIANTS
+========================= */
+
+.hero-gradient-emerald {
+  background: linear-gradient(135deg, #06684a 0%, #0d9b6f 50%, #1a5a52 100%);
+}
+.dark .hero-gradient-emerald {
+  background: linear-gradient(135deg, #004d36 0%, #06684a 50%, #002019 100%);
+}
+
+.hero-gradient-multi {
+  background: linear-gradient(135deg, #06684a 0%, #0c3d77 33%, #5b2b5f 66%, #8b1538 100%);
+  background-size: 300% 300%;
+  animation: gradient-shift 8s ease infinite;
+}
+
+/* Gradient text effect */
+.gradient-text {
+  background: linear-gradient(135deg, var(--color-primary), var(--color-secondary), var(--color-amethyst));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Glass morphism card */
+.glass-card {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+}
+.dark .glass-card {
+  background: rgba(20, 20, 20, 0.7);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
 /* =========================
    RTL SUPPORT
 ========================= */
@@ -212,21 +622,87 @@ body {
   text-align: right;
 }
 
+/* Flex reversal */
 [dir="rtl"] .flex {
   flex-direction: row-reverse;
 }
 
-[dir="rtl"] .mr-2 {
-  margin-right: auto;
-  margin-left: 0.5rem;
+[dir="rtl"] .flex-col {
+  flex-direction: column;
 }
 
-[dir="rtl"] .ml-2 {
-  margin-left: auto;
-  margin-right: 0.5rem;
+[dir="rtl"] .flex-col-reverse {
+  flex-direction: column-reverse;
 }
 
-[dir="rtl"] .ml-1 {
-  margin-left: auto;
-  margin-right: 0.25rem;
+/* Grid auto-placement for RTL */
+[dir="rtl"] .grid {
+  direction: rtl;
+}
+
+/* Margin utilities RTL */
+[dir="rtl"] .mr-1 { margin-left: 0.25rem; margin-right: 0; }
+[dir="rtl"] .mr-2 { margin-left: 0.5rem; margin-right: 0; }
+[dir="rtl"] .mr-3 { margin-left: 0.75rem; margin-right: 0; }
+[dir="rtl"] .mr-4 { margin-left: 1rem; margin-right: 0; }
+[dir="rtl"] .ml-1 { margin-right: 0.25rem; margin-left: 0; }
+[dir="rtl"] .ml-2 { margin-right: 0.5rem; margin-left: 0; }
+[dir="rtl"] .ml-3 { margin-right: 0.75rem; margin-left: 0; }
+[dir="rtl"] .ml-4 { margin-right: 1rem; margin-left: 0; }
+
+/* Padding utilities RTL */
+[dir="rtl"] .pr-1 { padding-left: 0.25rem; padding-right: 0; }
+[dir="rtl"] .pr-2 { padding-left: 0.5rem; padding-right: 0; }
+[dir="rtl"] .pr-3 { padding-left: 0.75rem; padding-right: 0; }
+[dir="rtl"] .pr-4 { padding-left: 1rem; padding-right: 0; }
+[dir="rtl"] .pl-1 { padding-right: 0.25rem; padding-left: 0; }
+[dir="rtl"] .pl-2 { padding-right: 0.5rem; padding-left: 0; }
+[dir="rtl"] .pl-3 { padding-right: 0.75rem; padding-left: 0; }
+[dir="rtl"] .pl-4 { padding-right: 1rem; padding-left: 0; }
+
+/* Text alignment RTL */
+[dir="rtl"] .text-left {
+  text-align: right;
+}
+
+[dir="rtl"] .text-right {
+  text-align: left;
+}
+
+/* Position utilities RTL */
+[dir="rtl"] .left-0 { right: 0; left: auto; }
+[dir="rtl"] .left-1 { right: 0.25rem; left: auto; }
+[dir="rtl"] .left-2 { right: 0.5rem; left: auto; }
+[dir="rtl"] .left-4 { right: 1rem; left: auto; }
+[dir="rtl"] .right-0 { left: 0; right: auto; }
+[dir="rtl"] .right-1 { left: 0.25rem; right: auto; }
+[dir="rtl"] .right-2 { left: 0.5rem; right: auto; }
+[dir="rtl"] .right-4 { left: 1rem; right: auto; }
+
+/* Navbar specific RTL fixes */
+[dir="rtl"] .navbar-logo {
+  flex-direction: row-reverse;
+}
+
+[dir="rtl"] .navbar-links {
+  flex-direction: row-reverse;
+}
+
+/* Search input RTL */
+[dir="rtl"] .search-input::placeholder {
+  text-align: right;
+}
+
+/* Icon placement in RTL */
+[dir="rtl"] .icon-left {
+  order: 2;
+}
+
+[dir="rtl"] .icon-right {
+  order: 1;
+}
+
+/* Ensure proper rendering of Arabic/Urdu text */
+[dir="rtl"] {
+  font-variant-numeric: tabular-nums;
 }

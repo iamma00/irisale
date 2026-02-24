@@ -41,9 +41,17 @@ export const ThemeProvider = ({ children }: { children: React.ReactNode }) => {
   const toggleTheme = () => {
     const newTheme: Theme = theme === "light" ? "dark" : "light";
 
+    // Add transition class so every element smoothly transitions colors
+    document.documentElement.classList.add("theme-transition");
+
     setTheme(newTheme);
     localStorage.setItem("theme", newTheme);
     document.documentElement.classList.toggle("dark", newTheme === "dark");
+
+    // Remove transition class after animation completes
+    setTimeout(() => {
+      document.documentElement.classList.remove("theme-transition");
+    }, 600);
   };
 
   return (

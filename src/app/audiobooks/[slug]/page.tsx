@@ -1,6 +1,8 @@
+"use client";
+
 import React from "react";
 import Link from "next/link";
-import { notFound } from "next/navigation";
+import { useParams } from "next/navigation";
 import { audiobooksData } from "@/mock-data";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -8,74 +10,90 @@ import { Card, CardBody } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Section, Grid } from "@/components/ui/Section";
 import { AudioPlayer } from "@/components/shared/AudioPlayer";
-import { Music } from "lucide-react";
-import type { Metadata } from "next";
+import { M3Divider } from "@/components/ui/M3Components";
+import {
+  Headphones,
+  ArrowLeft,
+  Download,
+  Heart,
+  Sparkles,
+  Clock,
+  Tag,
+  Star,
+  BookOpen,
+} from "lucide-react";
 
-interface AudiobookDetailPageProps {
-  params: {
-    slug: string;
-  };
-}
-
-export async function generateMetadata({
-  params,
-}: AudiobookDetailPageProps): Promise<Metadata> {
-  const audiobook = audiobooksData.find((a) => a.slug === params.slug);
-
-  if (!audiobook) {
-    return {
-      title: "Audiobook Not Found",
-      description: "The requested audiobook could not be found.",
-    };
-  }
-
-  return {
-    title: `${audiobook.title} | Irisale`,
-    description: audiobook.description,
-    openGraph: {
-      title: audiobook.title,
-      description: audiobook.description,
-      url: `https://irisale.com/audiobooks/${audiobook.slug}`,
-    },
-  };
-}
-
-export function generateStaticParams() {
-  return audiobooksData.map((audiobook) => ({
-    slug: audiobook.slug,
-  }));
-}
-
-export default function AudiobookDetailPage({
-  params,
-}: AudiobookDetailPageProps) {
-  const audiobook = audiobooksData.find((a) => a.slug === params.slug);
+export default function AudiobookDetailPage() {
+  const params = useParams();
+  const slug = params.slug as string;
+  const audiobook = audiobooksData.find((a) => a.slug === slug);
 
   if (!audiobook) {
-    notFound();
+    return (
+      <Section className="min-h-[60vh] flex items-center">
+        <Container>
+          <div className="text-center">
+            <Headphones
+              size={48}
+              className="mx-auto text-muted mb-4 opacity-50"
+            />
+            <h2 className="font-serif text-2xl font-bold text-text mb-2">
+              Audiobook Not Found
+            </h2>
+            <p className="text-text-secondary mb-6">
+              The requested audiobook could not be found.
+            </p>
+            <Link href="/audiobooks">
+              <Button>
+                <ArrowLeft size={16} className="mr-2" /> Back to Audiobooks
+              </Button>
+            </Link>
+          </div>
+        </Container>
+      </Section>
+    );
   }
 
   const relatedAudiobooks = audiobooksData
-    .filter((a) => a.category === audiobook.category && a.id !== audiobook.id)
+    .filter((a) => a.genre === audiobook.genre && a.id !== audiobook.id)
     .slice(0, 3);
 
   return (
     <>
-      {/* Audiobook Header */}
-      <Section className="border-b border-border">
+      {/* Audiobook Header — Amethyst gradient */}
+      <section className="relative overflow-hidden py-16 bg-gradient-to-br from-[#5b2b5f] via-[#7b3b8f] to-[#5b2b5f] text-white">
+        <div className="absolute inset-0 overflow-hidden pointer-events-none">
+          <div className="absolute top-6 left-[12%] w-2 h-2 bg-white/20 rounded-full animate-float" />
+          <div
+            className="absolute bottom-10 right-[18%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float"
+            style={{ animationDelay: "1s" }}
+          />
+        </div>
         <Container>
-          <Link
-            href="/audiobooks"
-            className="text-primary hover:underline mb-4 inline-block"
-          >
-            ← Back to Audiobooks
-          </Link>
-          <h1 className="font-serif text-4xl font-bold text-text mb-4">
-            {audiobook.title}
-          </h1>
-          <p className="text-lg text-muted">by {audiobook.author}</p>
+          <div className="relative z-10">
+            <Link
+              href="/audiobooks"
+              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-4"
+            >
+              <ArrowLeft size={18} />
+              Back to Audiobooks
+            </Link>
+            <div className="flex items-center gap-3 mb-3">
+              <Sparkles className="size-5 opacity-70" />
+              <Badge
+                variant="amethyst"
+                className="bg-white/20 text-white border-none"
+              >
+                Audiobook
+              </Badge>
+            </div>
+            <h1 className="font-serif text-4xl font-bold drop-shadow-lg mb-4">
+              {audiobook.title}
+            </h1>
+            <p className="text-lg text-white/80">by {audiobook.author}</p>
+          </div>
         </Container>
-      </Section>
+      </section>
 
       {/* Audiobook Content */}
       <Section>
@@ -83,46 +101,58 @@ export default function AudiobookDetailPage({
           <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
             {/* Cover & Player */}
             <div className="lg:col-span-1">
-              <div className="aspect-video bg-gradient-to-br from-secondary/10 to-primary/10 rounded-lg mb-6 flex items-center justify-center">
-                <Music className="text-secondary/50 size-20" />
+              <div className="aspect-video bg-gradient-to-br from-amethyst-container/30 to-sapphire-container/30 rounded-xl mb-6 flex items-center justify-center shadow-lg">
+                <Headphones className="size-20 opacity-40" />
               </div>
 
               <div className="space-y-6">
                 <AudioPlayer audioUrl={audiobook.audioUrl} />
 
-                <div>
-                  <h3 className="font-semibold text-text mb-3">Details</h3>
-                  <dl className="space-y-2">
-                    <div>
-                      <dt className="text-sm text-muted">Language</dt>
-                      <dd className="text-text capitalize">
-                        {audiobook.language}
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-sm text-muted">Duration</dt>
-                      <dd className="text-text">
-                        {audiobook.duration} minutes
-                      </dd>
-                    </div>
-                    <div>
-                      <dt className="text-sm text-muted">Category</dt>
-                      <dd className="text-text">{audiobook.category}</dd>
-                    </div>
-                    {audiobook.rating && (
-                      <div>
-                        <dt className="text-sm text-muted">Rating</dt>
-                        <dd className="text-text">{audiobook.rating} / 5.0</dd>
+                <Card cardVariant="filled">
+                  <CardBody className="space-y-3">
+                    <h3 className="font-semibold text-text">Details</h3>
+                    <dl className="space-y-3">
+                      <div className="flex items-center gap-2">
+                        <Tag className="w-4 h-4 text-muted" />
+                        <dt className="text-sm text-muted">Language</dt>
+                        <dd className="text-text capitalize ml-auto font-medium">
+                          {audiobook.language_native || audiobook.language}
+                        </dd>
                       </div>
-                    )}
-                  </dl>
-                </div>
+                      <div className="flex items-center gap-2">
+                        <Clock className="w-4 h-4 text-muted" />
+                        <dt className="text-sm text-muted">Duration</dt>
+                        <dd className="text-text ml-auto font-medium">
+                          {audiobook.duration} minutes
+                        </dd>
+                      </div>
+                      <div className="flex items-center gap-2">
+                        <Headphones className="w-4 h-4 text-muted" />
+                        <dt className="text-sm text-muted">Genre</dt>
+                        <dd className="text-text ml-auto font-medium">
+                          {audiobook.genre}
+                        </dd>
+                      </div>
+                      {audiobook.rating && (
+                        <div className="flex items-center gap-2">
+                          <Star className="w-4 h-4 text-muted" />
+                          <dt className="text-sm text-muted">Rating</dt>
+                          <dd className="text-text ml-auto font-medium">
+                            {audiobook.rating} / 5.0
+                          </dd>
+                        </div>
+                      )}
+                    </dl>
+                  </CardBody>
+                </Card>
 
                 <div className="space-y-3">
-                  <Button variant="secondary" size="lg" className="w-full">
+                  <Button variant="amethyst" size="lg" className="w-full">
+                    <Download className="w-5 h-5 mr-2" />
                     Download
                   </Button>
                   <Button variant="outline" size="lg" className="w-full">
+                    <Heart className="w-5 h-5 mr-2" />
                     Add to Favorites
                   </Button>
                 </div>
@@ -141,18 +171,25 @@ export default function AudiobookDetailPage({
                   </p>
                 </div>
 
+                <M3Divider />
+
                 <div>
                   <h2 className="font-serif text-2xl font-bold text-text mb-4">
                     Narrator
                   </h2>
-                  <Card>
-                    <CardBody>
-                      <h3 className="font-semibold text-text mb-2">
-                        {audiobook.author}
-                      </h3>
-                      <p className="text-muted">
-                        Listen to more works by this narrator
-                      </p>
+                  <Card cardVariant="filled">
+                    <CardBody className="flex items-center gap-4">
+                      <div className="w-12 h-12 rounded-full bg-amethyst-container flex items-center justify-center">
+                        <Headphones className="size-6 text-amethyst" />
+                      </div>
+                      <div>
+                        <h3 className="font-semibold text-text">
+                          {audiobook.author}
+                        </h3>
+                        <p className="text-muted text-sm">
+                          Listen to more works by this narrator
+                        </p>
+                      </div>
                     </CardBody>
                   </Card>
                 </div>
@@ -164,7 +201,7 @@ export default function AudiobookDetailPage({
 
       {/* Related Audiobooks */}
       {relatedAudiobooks.length > 0 && (
-        <Section variant="alternate">
+        <Section className="bg-amethyst-tint">
           <Container>
             <h2 className="font-serif text-3xl font-bold text-text mb-12">
               Related Audiobooks
@@ -173,27 +210,28 @@ export default function AudiobookDetailPage({
               {relatedAudiobooks.map((related) => (
                 <Card
                   key={related.id}
-                  className="overflow-hidden hover:shadow-xl transition-all duration-base h-full flex flex-col group"
+                  gemstone="amethyst"
+                  className="overflow-hidden h-full flex flex-col group"
                 >
-                  <div className="relative aspect-video bg-gradient-to-br from-secondary/10 to-primary/10 overflow-hidden flex items-center justify-center flex-col gap-2">
-                    <Music className="text-secondary/50 size-12" />
-                    <span className="text-xs text-muted">
+                  <div className="relative aspect-video bg-gradient-to-br from-amethyst-container/30 to-sapphire-container/30 overflow-hidden flex items-center justify-center flex-col gap-2">
+                    <Headphones className="size-12 opacity-40" />
+                    <span className="text-xs text-muted font-medium">
                       {related.duration} min
                     </span>
                   </div>
                   <CardBody className="flex-1 flex flex-col">
-                    <Badge variant="secondary" size="sm" className="mb-2 w-fit">
-                      {related.language}
+                    <Badge variant="amethyst" size="sm" className="mb-2 w-fit">
+                      {related.language_native || related.language}
                     </Badge>
-                    <h3 className="font-serif text-lg font-semibold text-text mb-2 line-clamp-2 group-hover:text-primary transition-colors">
+                    <h3 className="font-serif text-lg font-semibold mb-2 line-clamp-2 group-hover:opacity-80 transition-opacity">
                       {related.title}
                     </h3>
-                    <p className="text-sm text-muted mb-2">{related.author}</p>
-                    <p className="text-sm text-text line-clamp-2 flex-1 mb-4">
+                    <p className="text-sm opacity-75 mb-2">{related.author}</p>
+                    <p className="text-sm opacity-80 line-clamp-2 flex-1 mb-4">
                       {related.description}
                     </p>
                     <Link href={`/audiobooks/${related.slug}`}>
-                      <Button variant="outline" size="sm" className="w-full">
+                      <Button variant="amethyst" size="sm" className="w-full">
                         Listen
                       </Button>
                     </Link>

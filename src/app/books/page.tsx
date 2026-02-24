@@ -2,40 +2,34 @@
 
 import React, { useState } from "react";
 import Link from "next/link";
-import { booksData, categories, languages } from "@/mock-data";
+import { booksData, languages } from "@/mock-data";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
 import { Card, CardBody } from "@/components/ui/Card";
 import { Badge } from "@/components/ui/Badge";
 import { Section, Grid } from "@/components/ui/Section";
-import { Input } from "@/components/ui/Input";
-import { getCategoryColor } from "@/lib/categoryColors";
-import { BookOpen, Sparkles } from "lucide-react";
-
-type GemstoneVariant = "emerald" | "sapphire" | "amethyst" | "ruby" | "topaz" | "jade" | "opal";
+import { M3TextField } from "@/components/ui/M3Inputs";
+import { M3Chip, M3ChipGroup } from "@/components/ui/M3TabsChips";
+import { M3Divider } from "@/components/ui/M3Components";
+import { BookOpen, Sparkles, Search, X, Star, FileText, ArrowRight } from "lucide-react";
 
 export default function BooksPage() {
-  const [selectedCategory, setSelectedCategory] = useState<string | null>(null);
   const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
   const [searchQuery, setSearchQuery] = useState("");
 
   const filteredBooks = booksData.filter((book) => {
-    const matchesCategory =
-      !selectedCategory || book.category === selectedCategory;
-    const matchesLanguage =
-      !selectedLanguage || book.language === selectedLanguage;
+    const matchesLanguage = !selectedLanguage || book.language === selectedLanguage;
     const matchesSearch =
       !searchQuery ||
       book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
       book.author.toLowerCase().includes(searchQuery.toLowerCase());
-
-    return matchesCategory && matchesLanguage && matchesSearch;
+    return matchesLanguage && matchesSearch;
   });
 
   return (
     <>
-      {/* Header — Sapphire gradient */}
-      <section className="relative overflow-hidden py-16 bg-gradient-to-br from-[#0c3d77] via-[#1e5ba8] to-[#0c3d77] text-white">
+      {/* Header -- Emerald gradient (Seerat color) */}
+      <section className="relative overflow-hidden py-16 bg-gradient-to-br from-[#06684a] via-[#0d9b6f] to-[#1a5a52] text-white">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-8 left-[10%] w-2 h-2 bg-white/20 rounded-full animate-float" />
           <div className="absolute bottom-12 right-[20%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float" style={{ animationDelay: "1s" }} />
@@ -44,184 +38,149 @@ export default function BooksPage() {
           <div className="relative z-10 space-y-4">
             <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-white/15 backdrop-blur-md text-sm font-medium">
               <Sparkles className="size-4" />
-              Library
+              Seerat Collection
             </div>
             <h1 className="font-serif text-4xl font-bold drop-shadow-lg">
-              Books Library
+              Seerat Books Library
             </h1>
-            <p className="text-white/80">
-              Explore our comprehensive collection of Islamic books
+            <p className="text-white/80 max-w-2xl">
+              Explore our comprehensive collection of books on the life, character, and teachings of Prophet Muhammad (PBUH). Read online with our built-in PDF reader.
             </p>
+            <div className="flex items-center gap-3 mt-2">
+              <Badge variant="primary" className="bg-white/20 text-white border-none">
+                <FileText className="size-3 mr-1" /> {booksData.length} Books
+              </Badge>
+              <Badge variant="primary" className="bg-white/20 text-white border-none">
+                <BookOpen className="size-3 mr-1" /> PDF Reader
+              </Badge>
+            </div>
           </div>
         </Container>
       </section>
 
       <Section>
         <Container>
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
-            {/* Filters Sidebar */}
-            <div className="lg:col-span-1">
-              <div className="sticky top-20 space-y-6">
-                {/* Search */}
-                <Card className="overflow-hidden">
-                  <CardBody className="space-y-4">
-                    <h3 className="font-semibold text-text">Search</h3>
-                    <Input
-                      type="text"
-                      placeholder="Book or author..."
-                      value={searchQuery}
-                      onChange={(e) => setSearchQuery(e.target.value)}
-                    />
-                  </CardBody>
-                </Card>
+          {/* Search & Language Filter */}
+          <div className="space-y-6 mb-8">
+            <M3TextField
+              label="Search Seerat books or authors..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              leadingIcon={<Search className="w-5 h-5" />}
+              trailingIcon={searchQuery ? (
+                <button onClick={() => setSearchQuery("")} className="hover:text-text transition-colors">
+                  <X className="w-4 h-4" />
+                </button>
+              ) : undefined}
+              variant="outlined"
+              gemstone="emerald"
+            />
 
-                {/* Category Filter */}
-                <Card className="overflow-hidden">
-                  <CardBody className="space-y-3">
-                    <h3 className="font-semibold text-text">Category</h3>
-                    <div className="space-y-1.5">
-                      <button
-                        onClick={() => setSelectedCategory(null)}
-                        className={`block w-full text-left px-3 py-2 rounded-lg transition-all duration-200 text-sm font-medium ${
-                          selectedCategory === null
-                            ? "bg-primary text-white shadow-md"
-                            : "hover:bg-surface-container-high text-text"
-                        }`}
-                      >
-                        All Categories
-                      </button>
-                      {categories.map((cat) => (
-                        <button
-                          key={cat}
-                          onClick={() => setSelectedCategory(cat)}
-                          className={`block w-full text-left px-3 py-2 rounded-lg transition-all duration-200 text-sm ${
-                            selectedCategory === cat
-                              ? "bg-primary text-white shadow-md"
-                              : "hover:bg-surface-container-high text-text"
-                          }`}
-                        >
-                          {cat}
-                        </button>
-                      ))}
-                    </div>
-                  </CardBody>
-                </Card>
-
-                {/* Language Filter */}
-                <Card className="overflow-hidden">
-                  <CardBody className="space-y-3">
-                    <h3 className="font-semibold text-text">Language</h3>
-                    <div className="space-y-1.5">
-                      <button
-                        onClick={() => setSelectedLanguage(null)}
-                        className={`block w-full text-left px-3 py-2 rounded-lg transition-all duration-200 text-sm font-medium ${
-                          selectedLanguage === null
-                            ? "bg-secondary text-white shadow-md"
-                            : "hover:bg-surface-container-high text-text"
-                        }`}
-                      >
-                        All Languages
-                      </button>
-                      {languages.map((lang) => (
-                        <button
-                          key={lang.code}
-                          onClick={() => setSelectedLanguage(lang.code)}
-                          className={`block w-full text-left px-3 py-2 rounded-lg transition-all duration-200 text-sm ${
-                            selectedLanguage === lang.code
-                              ? "bg-secondary text-white shadow-md"
-                              : "hover:bg-surface-container-high text-text"
-                          }`}
-                        >
-                          {lang.label}
-                        </button>
-                      ))}
-                    </div>
-                  </CardBody>
-                </Card>
-
-                <Button
-                  variant="outline"
-                  className="w-full"
-                  onClick={() => {
-                    setSelectedCategory(null);
-                    setSelectedLanguage(null);
-                    setSearchQuery("");
-                  }}
-                >
-                  Reset Filters
-                </Button>
-              </div>
+            {/* Language Filter */}
+            <div>
+              <h3 className="text-sm font-medium text-text-secondary mb-3">Language</h3>
+              <M3ChipGroup>
+                <M3Chip
+                  label="All Languages"
+                  variant="filter"
+                  selected={!selectedLanguage}
+                  onClick={() => setSelectedLanguage(null)}
+                />
+                {languages.map((lang) => (
+                  <M3Chip
+                    key={lang.code}
+                    label={lang.label}
+                    variant="filter"
+                    selected={selectedLanguage === lang.code}
+                    onClick={() => setSelectedLanguage(selectedLanguage === lang.code ? null : lang.code)}
+                    gemstone="emerald"
+                  />
+                ))}
+              </M3ChipGroup>
             </div>
 
-            {/* Books Grid */}
-            <div className="lg:col-span-3">
-              <div className="mb-6 flex justify-between items-center">
-                <p className="text-muted font-medium">
-                  Showing {filteredBooks.length} of {booksData.length} books
-                </p>
-              </div>
-
-              {filteredBooks.length > 0 ? (
-                <Grid columns={3}>
-                  {filteredBooks.map((book) => {
-                    const gemstone = getCategoryColor(book.category) as GemstoneVariant;
-                    return (
-                      <Card
-                        key={book.id}
-                        gemstone={gemstone}
-                        className="overflow-hidden h-full flex flex-col group"
-                      >
-                        <div className="relative aspect-video overflow-hidden bg-black/5 dark:bg-white/5">
-                          <div className="absolute inset-0 flex items-center justify-center">
-                            <BookOpen className="size-10 opacity-30" />
-                          </div>
-                        </div>
-                        <CardBody className="flex-1 flex flex-col">
-                          <Badge
-                            variant="primary"
-                            size="sm"
-                            className="mb-2 w-fit"
-                          >
-                            {book.language}
-                          </Badge>
-                          <h3 className="font-serif text-lg font-semibold mb-2 line-clamp-2 group-hover:opacity-80 transition-opacity">
-                            {book.title}
-                          </h3>
-                          <p className="text-sm opacity-70 mb-2">{book.author}</p>
-                          <p className="text-sm opacity-80 line-clamp-2 flex-1 mb-4">
-                            {book.description}
-                          </p>
-                          <Link href={`/books/${book.slug}`}>
-                            <Button
-                              variant="outline"
-                              size="sm"
-                              className="w-full"
-                            >
-                              Read More
-                            </Button>
-                          </Link>
-                        </CardBody>
-                      </Card>
-                    );
-                  })}
-                </Grid>
-              ) : (
-                <div className="text-center py-12">
-                  <BookOpen className="size-12 mx-auto text-muted opacity-40 mb-4" />
-                  <p className="text-muted mb-4">No books match your filters</p>
-                  <Button
-                    onClick={() => {
-                      setSelectedCategory(null);
-                      setSelectedLanguage(null);
-                      setSearchQuery("");
-                    }}
-                  >
-                    Clear Filters
-                  </Button>
-                </div>
-              )}
-            </div>
+            {(selectedLanguage || searchQuery) && (
+              <Button
+                variant="text"
+                size="sm"
+                onClick={() => {
+                  setSelectedLanguage(null);
+                  setSearchQuery("");
+                }}
+              >
+                <X className="w-4 h-4 mr-1" /> Reset Filters
+              </Button>
+            )}
           </div>
+
+          <M3Divider />
+
+          {/* Results Count */}
+          <div className="my-6 flex justify-between items-center">
+            <p className="text-muted font-medium">
+              Showing {filteredBooks.length} of {booksData.length} Seerat books
+            </p>
+          </div>
+
+          {filteredBooks.length > 0 ? (
+            <Grid columns={3}>
+              {filteredBooks.map((book) => (
+                <Card
+                  key={book.id}
+                  gemstone="emerald"
+                  className="overflow-hidden h-full flex flex-col group"
+                >
+                  <div className="relative aspect-[3/4] overflow-hidden bg-gradient-to-br from-emerald-container/30 to-jade-container/30 flex items-center justify-center">
+                    <BookOpen className="size-14 opacity-25" />
+                    {book.featured && (
+                      <div className="absolute top-2 right-2">
+                        <Star className="size-5 text-topaz fill-topaz" />
+                      </div>
+                    )}
+                    {book.pdfUrl && (
+                      <div className="absolute bottom-2 left-2">
+                        <Badge variant="primary" size="sm" className="bg-emerald/90 text-white border-none">
+                          <FileText className="size-3 mr-1" /> PDF
+                        </Badge>
+                      </div>
+                    )}
+                  </div>
+                  <CardBody className="flex-1 flex flex-col">
+                    <div className="flex items-center gap-2 mb-2">
+                      <Badge variant="primary" size="sm">
+                        {book.language_native || book.language}
+                      </Badge>
+                      {book.rating && (
+                        <span className="text-xs font-bold flex items-center gap-0.5 opacity-70">
+                          <Star className="size-3 fill-current" /> {book.rating}
+                        </span>
+                      )}
+                    </div>
+                    <h3 className="font-serif text-lg font-semibold mb-2 line-clamp-2 group-hover:opacity-80 transition-opacity">
+                      {book.title}
+                    </h3>
+                    <p className="text-sm opacity-70 mb-2">{book.author}</p>
+                    <p className="text-sm opacity-80 line-clamp-2 flex-1 mb-4">
+                      {book.description}
+                    </p>
+                    <Link href={`/books/${book.slug}`}>
+                      <Button variant="emerald" size="sm" className="w-full">
+                        Read Book <ArrowRight className="w-3 h-3 ml-2" />
+                      </Button>
+                    </Link>
+                  </CardBody>
+                </Card>
+              ))}
+            </Grid>
+          ) : (
+            <div className="text-center py-12">
+              <BookOpen className="size-12 mx-auto text-muted opacity-40 mb-4" />
+              <p className="text-muted mb-4">No Seerat books match your search</p>
+              <Button onClick={() => { setSelectedLanguage(null); setSearchQuery(""); }}>
+                Clear Filters
+              </Button>
+            </div>
+          )}
         </Container>
       </Section>
     </>

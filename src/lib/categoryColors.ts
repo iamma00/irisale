@@ -13,19 +13,17 @@ export type GemstoneColor =
   | "opal";
 
 const categoryColorMap: Record<string, GemstoneColor> = {
-  Seerat: "emerald", // Prophet's Biography - Primary
-  Quran: "sapphire", // Quran Studies
-  Hadith: "amethyst", // Hadith Collections
-  Tafsir: "ruby", // Quranic Interpretation
-  "Islamic Studies": "topaz", // General Islamic Studies
-  "Islamic Philosophy": "jade", // Philosophy & Wisdom
-  "Islamic Magazines": "opal", // Magazines & Journals
-  Biography: "emerald", // General Biography
-  "Islamic History": "sapphire", // History
-  "Islamic Scholars": "amethyst", // Scholars & Saints
-  Fiqh: "ruby", // Islamic Law
-  Aqeedah: "topaz", // Islamic Belief
-  "Islamic Self-Help": "jade", // Personal Development
+  // Seerat books — always emerald
+  Seerat: "emerald",
+  // Audiobook genres
+  Quran: "sapphire",
+  Hadith: "amethyst",
+  Tafsir: "ruby",
+  "Islamic Studies": "topaz",
+  "Islamic History": "sapphire",
+  Spirituality: "jade",
+  Fiqh: "ruby",
+  Biography: "emerald",
 };
 
 interface ColorValue {

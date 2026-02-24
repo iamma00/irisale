@@ -11,6 +11,10 @@ import { Badge } from "@/components/ui/Badge";
 import { Section, Grid } from "@/components/ui/Section";
 import { AudioPlayer } from "@/components/shared/AudioPlayer";
 import { M3Divider } from "@/components/ui/M3Components";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { ShareButtons } from "@/components/shared/ShareButtons";
+import { useFavorites } from "@/hooks/useFavorites";
+import { useToast } from "@/providers/ToastProvider";
 import {
   Headphones,
   ArrowLeft,
@@ -27,6 +31,8 @@ export default function AudiobookDetailPage() {
   const params = useParams();
   const slug = params.slug as string;
   const audiobook = audiobooksData.find((a) => a.slug === slug);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const { toast } = useToast();
 
   if (!audiobook) {
     return (
@@ -54,6 +60,33 @@ export default function AudiobookDetailPage() {
     );
   }
 
+  const favorited = isFavorite(audiobook.id);
+
+  const handleToggleFavorite = () => {
+    toggleFavorite({
+      id: audiobook.id,
+      type: "audiobook",
+      title: audiobook.title,
+      slug: audiobook.slug,
+    });
+    toast(
+      favorited ? "Removed from favorites" : "Added to favorites",
+      favorited ? "info" : "success",
+    );
+  };
+
+  const handleDownload = () => {
+    if (audiobook.audioUrl) {
+      const a = document.createElement("a");
+      a.href = audiobook.audioUrl;
+      a.download = `${audiobook.title}.mp3`;
+      a.click();
+      toast("Download started", "success");
+    } else {
+      toast("No download available", "warning");
+    }
+  };
+
   const relatedAudiobooks = audiobooksData
     .filter((a) => a.genre === audiobook.genre && a.id !== audiobook.id)
     .slice(0, 3);
@@ -71,13 +104,10 @@ export default function AudiobookDetailPage() {
         </div>
         <Container>
           <div className="relative z-10">
-            <Link
-              href="/audiobooks"
-              className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-4"
-            >
-              <ArrowLeft size={18} />
-              Back to Audiobooks
-            </Link>
+            <Breadcrumbs
+              currentLabel={audiobook.title}
+              className="mb-4 text-white/70 [&_a]:text-white/70 [&_a:hover]:text-white [&_svg]:text-white/50 [&_[aria-current]]:text-white"
+            />
             <div className="flex items-center gap-3 mb-3">
               <Sparkles className="size-5 opacity-70" />
               <Badge
@@ -90,7 +120,13 @@ export default function AudiobookDetailPage() {
             <h1 className="font-serif text-4xl font-bold drop-shadow-lg mb-4">
               {audiobook.title}
             </h1>
-            <p className="text-lg text-white/80">by {audiobook.author}</p>
+            <div className="flex items-center justify-between flex-wrap gap-4">
+              <p className="text-lg text-white/80">by {audiobook.author}</p>
+              <ShareButtons
+                title={audiobook.title}
+                className="[&_button]:bg-white/15 [&_button]:text-white [&_button:hover]:bg-white/25"
+              />
+            </div>
           </div>
         </Container>
       </section>
@@ -147,13 +183,25 @@ export default function AudiobookDetailPage() {
                 </Card>
 
                 <div className="space-y-3">
-                  <Button variant="amethyst" size="lg" className="w-full">
+                  <Button
+                    variant="amethyst"
+                    size="lg"
+                    className="w-full"
+                    onClick={handleDownload}
+                  >
                     <Download className="w-5 h-5 mr-2" />
                     Download
                   </Button>
-                  <Button variant="outline" size="lg" className="w-full">
-                    <Heart className="w-5 h-5 mr-2" />
-                    Add to Favorites
+                  <Button
+                    variant="outline"
+                    size="lg"
+                    className={`w-full ${favorited ? "text-ruby" : ""}`}
+                    onClick={handleToggleFavorite}
+                  >
+                    <Heart
+                      className={`w-5 h-5 mr-2 ${favorited ? "fill-current" : ""}`}
+                    />
+                    {favorited ? "Remove from Favorites" : "Add to Favorites"}
                   </Button>
                 </div>
               </div>

@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useCallback } from "react";
 import Link from "next/link";
+import { useSearchParams, useRouter } from "next/navigation";
 import { booksData, languages } from "@/mock-data";
 import { Container } from "@/components/ui/Container";
 import { Button } from "@/components/ui/Button";
@@ -11,14 +12,58 @@ import { Section, Grid } from "@/components/ui/Section";
 import { M3TextField } from "@/components/ui/M3Inputs";
 import { M3Chip, M3ChipGroup } from "@/components/ui/M3TabsChips";
 import { M3Divider } from "@/components/ui/M3Components";
-import { BookOpen, Sparkles, Search, X, Star, FileText, ArrowRight } from "lucide-react";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import {
+  BookOpen,
+  Sparkles,
+  Search,
+  X,
+  Star,
+  FileText,
+  ArrowRight,
+} from "lucide-react";
 
 export default function BooksPage() {
-  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(null);
-  const [searchQuery, setSearchQuery] = useState("");
+  const searchParams = useSearchParams();
+  const router = useRouter();
+
+  const [selectedLanguage, setSelectedLanguage] = useState<string | null>(
+    searchParams.get("lang") || null,
+  );
+  const [searchQuery, setSearchQuery] = useState(searchParams.get("q") || "");
+
+  const updateURL = useCallback(
+    (params: Record<string, string | null>) => {
+      const sp = new URLSearchParams(searchParams.toString());
+      Object.entries(params).forEach(([key, value]) => {
+        if (value) sp.set(key, value);
+        else sp.delete(key);
+      });
+      const qs = sp.toString();
+      router.replace(qs ? `?${qs}` : "/books", { scroll: false });
+    },
+    [searchParams, router],
+  );
+
+  const handleLanguageChange = (lang: string | null) => {
+    setSelectedLanguage(lang);
+    updateURL({ lang });
+  };
+
+  const handleSearchChange = (q: string) => {
+    setSearchQuery(q);
+    updateURL({ q: q || null });
+  };
+
+  const clearAll = () => {
+    setSelectedLanguage(null);
+    setSearchQuery("");
+    router.replace("/books", { scroll: false });
+  };
 
   const filteredBooks = booksData.filter((book) => {
-    const matchesLanguage = !selectedLanguage || book.language === selectedLanguage;
+    const matchesLanguage =
+      !selectedLanguage || book.language === selectedLanguage;
     const matchesSearch =
       !searchQuery ||
       book.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -32,7 +77,10 @@ export default function BooksPage() {
       <section className="relative overflow-hidden py-16 bg-gradient-to-br from-[#06684a] via-[#0d9b6f] to-[#1a5a52] text-white">
         <div className="absolute inset-0 overflow-hidden pointer-events-none">
           <div className="absolute top-8 left-[10%] w-2 h-2 bg-white/20 rounded-full animate-float" />
-          <div className="absolute bottom-12 right-[20%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float" style={{ animationDelay: "1s" }} />
+          <div
+            className="absolute bottom-12 right-[20%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float"
+            style={{ animationDelay: "1s" }}
+          />
         </div>
         <Container>
           <div className="relative z-10 space-y-4">
@@ -44,13 +92,21 @@ export default function BooksPage() {
               Seerat Books Library
             </h1>
             <p className="text-white/80 max-w-2xl">
-              Explore our comprehensive collection of books on the life, character, and teachings of Prophet Muhammad (PBUH). Read online with our built-in PDF reader.
+              Explore our comprehensive collection of books on the life,
+              character, and teachings of Prophet Muhammad (PBUH). Read online
+              with our built-in PDF reader.
             </p>
             <div className="flex items-center gap-3 mt-2">
-              <Badge variant="primary" className="bg-white/20 text-white border-none">
+              <Badge
+                variant="primary"
+                className="bg-white/20 text-white border-none"
+              >
                 <FileText className="size-3 mr-1" /> {booksData.length} Books
               </Badge>
-              <Badge variant="primary" className="bg-white/20 text-white border-none">
+              <Badge
+                variant="primary"
+                className="bg-white/20 text-white border-none"
+              >
                 <BookOpen className="size-3 mr-1" /> PDF Reader
               </Badge>
             </div>
@@ -62,29 +118,38 @@ export default function BooksPage() {
         <Container>
           {/* Search & Language Filter */}
           <div className="space-y-6 mb-8">
+            <Breadcrumbs className="mb-2" />
+
             <M3TextField
               label="Search Seerat books or authors..."
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={(e) => handleSearchChange(e.target.value)}
               leadingIcon={<Search className="w-5 h-5" />}
-              trailingIcon={searchQuery ? (
-                <button onClick={() => setSearchQuery("")} className="hover:text-text transition-colors">
-                  <X className="w-4 h-4" />
-                </button>
-              ) : undefined}
+              trailingIcon={
+                searchQuery ? (
+                  <button
+                    onClick={() => handleSearchChange("")}
+                    className="hover:text-text transition-colors"
+                  >
+                    <X className="w-4 h-4" />
+                  </button>
+                ) : undefined
+              }
               variant="outlined"
               gemstone="emerald"
             />
 
             {/* Language Filter */}
             <div>
-              <h3 className="text-sm font-medium text-text-secondary mb-3">Language</h3>
+              <h3 className="text-sm font-medium text-text-secondary mb-3">
+                Language
+              </h3>
               <M3ChipGroup>
                 <M3Chip
                   label="All Languages"
                   variant="filter"
                   selected={!selectedLanguage}
-                  onClick={() => setSelectedLanguage(null)}
+                  onClick={() => handleLanguageChange(null)}
                 />
                 {languages.map((lang) => (
                   <M3Chip
@@ -92,7 +157,11 @@ export default function BooksPage() {
                     label={lang.label}
                     variant="filter"
                     selected={selectedLanguage === lang.code}
-                    onClick={() => setSelectedLanguage(selectedLanguage === lang.code ? null : lang.code)}
+                    onClick={() =>
+                      handleLanguageChange(
+                        selectedLanguage === lang.code ? null : lang.code,
+                      )
+                    }
                     gemstone="emerald"
                   />
                 ))}
@@ -100,14 +169,7 @@ export default function BooksPage() {
             </div>
 
             {(selectedLanguage || searchQuery) && (
-              <Button
-                variant="text"
-                size="sm"
-                onClick={() => {
-                  setSelectedLanguage(null);
-                  setSearchQuery("");
-                }}
-              >
+              <Button variant="text" size="sm" onClick={clearAll}>
                 <X className="w-4 h-4 mr-1" /> Reset Filters
               </Button>
             )}
@@ -139,7 +201,11 @@ export default function BooksPage() {
                     )}
                     {book.pdfUrl && (
                       <div className="absolute bottom-2 left-2">
-                        <Badge variant="primary" size="sm" className="bg-emerald/90 text-white border-none">
+                        <Badge
+                          variant="primary"
+                          size="sm"
+                          className="bg-emerald/90 text-white border-none"
+                        >
                           <FileText className="size-3 mr-1" /> PDF
                         </Badge>
                       </div>
@@ -175,10 +241,10 @@ export default function BooksPage() {
           ) : (
             <div className="text-center py-12">
               <BookOpen className="size-12 mx-auto text-muted opacity-40 mb-4" />
-              <p className="text-muted mb-4">No Seerat books match your search</p>
-              <Button onClick={() => { setSelectedLanguage(null); setSearchQuery(""); }}>
-                Clear Filters
-              </Button>
+              <p className="text-muted mb-4">
+                No Seerat books match your search
+              </p>
+              <Button onClick={clearAll}>Clear Filters</Button>
             </div>
           )}
         </Container>

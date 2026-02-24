@@ -1069,3 +1069,28 @@ body {
 [dir="rtl"] {
   font-variant-numeric: tabular-nums;
 }
+
+/* =========================
+   TOAST ANIMATION
+========================= */
+@keyframes toast-slide-in {
+  from {
+    opacity: 0;
+    transform: translateX(1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* =========================
+   SCROLLBAR HIDE UTILITY
+========================= */
+.scrollbar-none {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}

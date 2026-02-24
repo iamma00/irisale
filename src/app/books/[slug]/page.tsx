@@ -11,6 +11,10 @@ import { Badge } from "@/components/ui/Badge";
 import { Section, Grid } from "@/components/ui/Section";
 import { M3Divider } from "@/components/ui/M3Components";
 import { PdfReader } from "@/components/shared/PdfReader";
+import { Breadcrumbs } from "@/components/shared/Breadcrumbs";
+import { ShareButtons } from "@/components/shared/ShareButtons";
+import { useFavorites } from "@/hooks/useFavorites";
+import { useToast } from "@/providers/ToastProvider";
 import {
   BookOpen,
   ArrowLeft,
@@ -31,17 +35,28 @@ export default function BookDetailPage() {
   const slug = params.slug as string;
   const book = booksData.find((b) => b.slug === slug);
   const [showPdfReader, setShowPdfReader] = useState(false);
+  const { isFavorite, toggleFavorite } = useFavorites();
+  const { toast } = useToast();
 
   if (!book) {
     return (
       <Section className="min-h-[60vh] flex items-center">
         <Container>
           <div className="text-center">
-            <BookOpen size={48} className="mx-auto text-muted mb-4 opacity-50" />
-            <h2 className="font-serif text-2xl font-bold text-text mb-2">Book Not Found</h2>
-            <p className="text-text-secondary mb-6">The requested book could not be found.</p>
+            <BookOpen
+              size={48}
+              className="mx-auto text-muted mb-4 opacity-50"
+            />
+            <h2 className="font-serif text-2xl font-bold text-text mb-2">
+              Book Not Found
+            </h2>
+            <p className="text-text-secondary mb-6">
+              The requested book could not be found.
+            </p>
             <Link href="/books">
-              <Button><ArrowLeft size={16} className="mr-2" /> Back to Seerat Library</Button>
+              <Button>
+                <ArrowLeft size={16} className="mr-2" /> Back to Seerat Library
+              </Button>
             </Link>
           </div>
         </Container>
@@ -49,9 +64,34 @@ export default function BookDetailPage() {
     );
   }
 
-  const relatedBooks = booksData
-    .filter((b) => b.id !== book.id)
-    .slice(0, 3);
+  const favorited = isFavorite(book.id);
+
+  const handleToggleFavorite = () => {
+    toggleFavorite({
+      id: book.id,
+      type: "book",
+      title: book.title,
+      slug: book.slug,
+    });
+    toast(
+      favorited ? "Removed from favorites" : "Added to favorites",
+      favorited ? "info" : "success",
+    );
+  };
+
+  const handleDownload = () => {
+    if (book.pdfUrl) {
+      const a = document.createElement("a");
+      a.href = book.pdfUrl;
+      a.download = `${book.title}.pdf`;
+      a.click();
+      toast("Download started", "success");
+    } else {
+      toast("No download available for this book", "warning");
+    }
+  };
+
+  const relatedBooks = booksData.filter((b) => b.id !== book.id).slice(0, 3);
 
   return (
     <>
@@ -74,27 +114,36 @@ export default function BookDetailPage() {
           <section className="relative overflow-hidden py-16 bg-gradient-to-br from-[#06684a] via-[#0d9b6f] to-[#1a5a52] text-white">
             <div className="absolute inset-0 overflow-hidden pointer-events-none">
               <div className="absolute top-6 left-[12%] w-2 h-2 bg-white/20 rounded-full animate-float" />
-              <div className="absolute bottom-10 right-[18%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float" style={{ animationDelay: "1s" }} />
+              <div
+                className="absolute bottom-10 right-[18%] w-1.5 h-1.5 bg-white/15 rounded-full animate-float"
+                style={{ animationDelay: "1s" }}
+              />
             </div>
             <Container>
               <div className="relative z-10">
-                <Link
-                  href="/books"
-                  className="inline-flex items-center gap-2 text-white/80 hover:text-white transition-colors mb-4"
-                >
-                  <ArrowLeft size={18} />
-                  Back to Seerat Library
-                </Link>
+                <Breadcrumbs
+                  currentLabel={book.title}
+                  className="mb-4 text-white/70 [&_a]:text-white/70 [&_a:hover]:text-white [&_svg]:text-white/50 [&_[aria-current]]:text-white"
+                />
                 <div className="flex items-center gap-3 mb-3">
                   <Sparkles className="size-5 opacity-70" />
-                  <Badge variant="primary" className="bg-white/20 text-white border-none">
+                  <Badge
+                    variant="primary"
+                    className="bg-white/20 text-white border-none"
+                  >
                     Seerat Collection
                   </Badge>
                 </div>
                 <h1 className="font-serif text-4xl font-bold drop-shadow-lg mb-4">
                   {book.title}
                 </h1>
-                <p className="text-lg text-white/80">by {book.author}</p>
+                <div className="flex items-center justify-between flex-wrap gap-4">
+                  <p className="text-lg text-white/80">by {book.author}</p>
+                  <ShareButtons
+                    title={book.title}
+                    className="[&_button]:bg-white/15 [&_button]:text-white [&_button:hover]:bg-white/25"
+                  />
+                </div>
               </div>
             </Container>
           </section>
@@ -109,7 +158,11 @@ export default function BookDetailPage() {
                     <BookOpen className="text-white size-20 opacity-30" />
                     {book.pdfUrl && (
                       <div className="absolute bottom-3 left-3">
-                        <Badge variant="primary" size="sm" className="bg-white/25 text-white border-none">
+                        <Badge
+                          variant="primary"
+                          size="sm"
+                          className="bg-white/25 text-white border-none"
+                        >
                           <FileText className="size-3 mr-1" /> PDF Available
                         </Badge>
                       </div>
@@ -120,48 +173,62 @@ export default function BookDetailPage() {
                     {/* Book Metadata */}
                     <Card cardVariant="filled">
                       <CardBody className="space-y-3">
-                        <h3 className="font-semibold text-text">Book Information</h3>
+                        <h3 className="font-semibold text-text">
+                          Book Information
+                        </h3>
                         <dl className="space-y-3">
                           {book.language_native && (
                             <div className="flex items-center gap-2">
                               <Languages className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">Language</dt>
-                              <dd className="text-text ml-auto font-medium">{book.language_native}</dd>
+                              <dd className="text-text ml-auto font-medium">
+                                {book.language_native}
+                              </dd>
                             </div>
                           )}
                           {book.pages && (
                             <div className="flex items-center gap-2">
                               <BookMarked className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">Pages</dt>
-                              <dd className="text-text ml-auto font-medium">{book.pages}</dd>
+                              <dd className="text-text ml-auto font-medium">
+                                {book.pages}
+                              </dd>
                             </div>
                           )}
                           {book.publisher && (
                             <div className="flex items-center gap-2">
                               <User className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">Publisher</dt>
-                              <dd className="text-text ml-auto font-medium">{book.publisher}</dd>
+                              <dd className="text-text ml-auto font-medium">
+                                {book.publisher}
+                              </dd>
                             </div>
                           )}
                           {book.publishedDate && (
                             <div className="flex items-center gap-2">
                               <Calendar className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">Published</dt>
-                              <dd className="text-text ml-auto font-medium">{book.publishedDate}</dd>
+                              <dd className="text-text ml-auto font-medium">
+                                {book.publishedDate}
+                              </dd>
                             </div>
                           )}
                           {book.isbn && (
                             <div className="flex items-center gap-2">
                               <Hash className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">ISBN</dt>
-                              <dd className="text-text ml-auto font-mono text-sm">{book.isbn}</dd>
+                              <dd className="text-text ml-auto font-mono text-sm">
+                                {book.isbn}
+                              </dd>
                             </div>
                           )}
                           {book.rating && (
                             <div className="flex items-center gap-2">
                               <Star className="w-4 h-4 text-muted" />
                               <dt className="text-sm text-muted">Rating</dt>
-                              <dd className="text-text ml-auto font-medium">{book.rating} / 5.0</dd>
+                              <dd className="text-text ml-auto font-medium">
+                                {book.rating} / 5.0
+                              </dd>
                             </div>
                           )}
                         </dl>
@@ -171,10 +238,14 @@ export default function BookDetailPage() {
                     {/* Subjects */}
                     {book.subjects && book.subjects.length > 0 && (
                       <div>
-                        <h3 className="font-semibold text-text mb-3">Subjects</h3>
+                        <h3 className="font-semibold text-text mb-3">
+                          Subjects
+                        </h3>
                         <div className="flex flex-wrap gap-2">
                           {book.subjects.map((subject, idx) => (
-                            <Badge key={idx} variant="primary" size="sm">{subject}</Badge>
+                            <Badge key={idx} variant="primary" size="sm">
+                              {subject}
+                            </Badge>
                           ))}
                         </div>
                       </div>
@@ -183,7 +254,9 @@ export default function BookDetailPage() {
                     {/* Formats */}
                     {book.formats && book.formats.length > 0 && (
                       <div>
-                        <h3 className="font-semibold text-text mb-3">Available Formats</h3>
+                        <h3 className="font-semibold text-text mb-3">
+                          Available Formats
+                        </h3>
                         <div className="flex flex-wrap gap-2">
                           {book.formats.map((format, idx) => (
                             <div
@@ -210,13 +283,27 @@ export default function BookDetailPage() {
                           Read PDF Online
                         </Button>
                       )}
-                      <Button variant="outline" size="lg" className="w-full">
+                      <Button
+                        variant="outline"
+                        size="lg"
+                        className="w-full"
+                        onClick={handleDownload}
+                      >
                         <Download className="w-5 h-5 mr-2" />
                         Download
                       </Button>
-                      <Button variant="ghost" size="lg" className="w-full">
-                        <Heart className="w-5 h-5 mr-2" />
-                        Add to Favorites
+                      <Button
+                        variant="ghost"
+                        size="lg"
+                        className={`w-full ${favorited ? "text-ruby" : ""}`}
+                        onClick={handleToggleFavorite}
+                      >
+                        <Heart
+                          className={`w-5 h-5 mr-2 ${favorited ? "fill-current" : ""}`}
+                        />
+                        {favorited
+                          ? "Remove from Favorites"
+                          : "Add to Favorites"}
                       </Button>
                     </div>
                   </div>
@@ -229,7 +316,9 @@ export default function BookDetailPage() {
                       <h2 className="font-serif text-2xl font-bold text-text mb-4">
                         About This Book
                       </h2>
-                      <p className="text-text leading-relaxed text-lg">{book.description}</p>
+                      <p className="text-text leading-relaxed text-lg">
+                        {book.description}
+                      </p>
                     </div>
 
                     <M3Divider />
@@ -244,7 +333,9 @@ export default function BookDetailPage() {
                             <User className="size-6 text-emerald" />
                           </div>
                           <div>
-                            <h3 className="font-semibold text-text">{book.author}</h3>
+                            <h3 className="font-semibold text-text">
+                              {book.author}
+                            </h3>
                             <p className="text-muted text-sm">
                               Explore more Seerat works by this author
                             </p>
@@ -267,10 +358,14 @@ export default function BookDetailPage() {
                                 Start Reading Now
                               </h3>
                               <p className="text-sm text-muted">
-                                Open the built-in PDF reader to read this book right in your browser
+                                Open the built-in PDF reader to read this book
+                                right in your browser
                               </p>
                             </div>
-                            <Button variant="emerald" onClick={() => setShowPdfReader(true)}>
+                            <Button
+                              variant="emerald"
+                              onClick={() => setShowPdfReader(true)}
+                            >
                               Open Reader
                             </Button>
                           </CardBody>
@@ -301,25 +396,39 @@ export default function BookDetailPage() {
                         <BookOpen className="size-12 opacity-25" />
                         {relatedBook.pdfUrl && (
                           <div className="absolute bottom-2 left-2">
-                            <Badge variant="primary" size="sm" className="bg-emerald/90 text-white border-none">
+                            <Badge
+                              variant="primary"
+                              size="sm"
+                              className="bg-emerald/90 text-white border-none"
+                            >
                               <FileText className="size-3 mr-1" /> PDF
                             </Badge>
                           </div>
                         )}
                       </div>
                       <CardBody className="flex-1 flex flex-col">
-                        <Badge variant="primary" size="sm" className="mb-2 w-fit">
+                        <Badge
+                          variant="primary"
+                          size="sm"
+                          className="mb-2 w-fit"
+                        >
                           {relatedBook.language_native || relatedBook.language}
                         </Badge>
                         <h3 className="font-serif text-lg font-semibold mb-2 line-clamp-2 group-hover:opacity-80 transition-opacity">
                           {relatedBook.title}
                         </h3>
-                        <p className="text-sm opacity-70 mb-2">{relatedBook.author}</p>
+                        <p className="text-sm opacity-70 mb-2">
+                          {relatedBook.author}
+                        </p>
                         <p className="text-sm opacity-80 line-clamp-2 flex-1 mb-4">
                           {relatedBook.description}
                         </p>
                         <Link href={`/books/${relatedBook.slug}`}>
-                          <Button variant="emerald" size="sm" className="w-full">
+                          <Button
+                            variant="emerald"
+                            size="sm"
+                            className="w-full"
+                          >
                             Read Book
                           </Button>
                         </Link>
